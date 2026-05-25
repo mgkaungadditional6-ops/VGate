@@ -1,252 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>VGate — VPN + Proxy</title>
-<link rel="icon" href="assets/logo.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#000;--blue2:#1565c0;--blue3:#1e88e5;--blue4:#42a5f5;--white:#fff;--mono:'Space Mono',monospace;--sans:'Inter',sans-serif}
-html{scroll-behavior:smooth}
-body{background:#000;color:#fff;font-family:var(--sans);overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:64px;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.nav-logo img{height:34px}
-.nav-logo span{font-size:1.1rem;font-weight:700;color:#fff}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-cta{font-family:var(--mono);font-size:.7rem;padding:.5rem 1.2rem;border-radius:6px;background:linear-gradient(135deg,#1565c0,#1e88e5);color:#fff;text-decoration:none;font-weight:700}
-#home{position:relative;min-height:100vh;background:#000;display:flex;align-items:center;overflow:hidden;padding-top:64px}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 65% 50%,rgba(21,101,192,.4) 0%,transparent 70%);pointer-events:none}
-.blob{position:absolute;border-radius:40% 60% 55% 45%/50% 40% 60% 50%;opacity:.9}
-.blob-l{width:120px;height:180px;left:-15px;top:45%;transform:translateY(-50%);background:linear-gradient(135deg,#5c6bc0,#42a5f5)}
-.blob-r{width:90px;height:160px;right:-10px;top:15%;background:linear-gradient(135deg,#7986cb,#64b5f6);border-radius:50% 30% 60% 40%}
-.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;width:100%;padding:3rem 4vw}
-.hero-card{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:2.5rem 2rem}
-.hero-label{font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.5rem}
-.hero-title{font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:.95;color:#fff;margin-bottom:1.2rem}
-.hero-sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);line-height:1.6}
-.hero-right{height:380px;background:linear-gradient(135deg,#0d1b4b 0%,#0d47a1 50%,#1565c0 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:6rem}
-#bypass{background:#000;padding:80px 4vw;text-align:center}
-.bypass-title{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:400;color:#fff;line-height:1.4;margin-bottom:3rem}
-.bypass-title strong{font-weight:900}
-.svc-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
-.svc-bot{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:66%;margin:0 auto}
-.svc-card{background:linear-gradient(160deg,rgba(21,101,192,.55) 0%,rgba(13,71,161,.35) 60%,rgba(100,181,246,.12) 100%);backdrop-filter:blur(10px);border:1px solid rgba(100,181,246,.18);border-radius:16px;padding:1.8rem 1.5rem;text-align:left;transition:border-color .3s,transform .3s}
-.svc-card:hover{border-color:rgba(100,181,246,.5);transform:translateY(-3px)}
-.svc-name{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:.9rem}
-.svc-desc{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.55);line-height:1.65}
-#about{position:relative;overflow:hidden;background:linear-gradient(180deg,#000 0%,#0d2a5e 35%,#1565c0 65%,#90caf9 100%);padding:80px 4vw}
-.starburst{position:absolute;right:7%;top:6%;width:70px;height:70px;background:#e64a19;clip-path:polygon(50% 0%,55% 35%,85% 15%,65% 45%,100% 50%,65% 55%,85% 85%,55% 65%,50% 100%,45% 65%,15% 85%,35% 55%,0% 50%,35% 45%,15% 15%,45% 35%)}
-.about-top{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;margin-bottom:70px}
-.fb-box{width:110px;height:110px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
-.fb-box svg{width:74px;height:74px}
-.about-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:#fff;line-height:1;margin-bottom:1rem}
-.about-sub{font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.6;max-width:320px}
-.deco-box{width:180px;height:180px;background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.2);border-radius:16px;margin-left:auto}
-.offer-section{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:70px}
-.offer-title{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:1.8rem}
-.offer-btns{display:flex;flex-direction:column;gap:.8rem;max-width:280px}
-.offer-btn{display:block;text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;padding:.85rem 1.5rem;border-radius:8px;background:linear-gradient(90deg,rgba(21,101,192,.85),rgba(100,181,246,.25));border:1px solid rgba(100,181,246,.25);transition:border-color .2s}
-.offer-btn:hover{border-color:rgba(100,181,246,.7)}
-.tablet-wrap{display:flex;align-items:center;justify-content:center;position:relative}
-.tablet-circle{width:240px;height:240px;background:linear-gradient(135deg,#37474f,#546e7a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4.5rem;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.blue-blob{position:absolute;right:-15px;bottom:-15px;width:100px;height:140px;background:linear-gradient(135deg,#7986cb,#42a5f5);border-radius:60% 40% 50% 50%/50% 60% 40% 50%;opacity:.8}
-.pkg-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;color:#fff;margin-bottom:.4rem}
-.pkg-sub{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.55);margin-bottom:2rem}
-.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.pkg-card{background:linear-gradient(160deg,rgba(21,101,192,.45) 0%,rgba(13,71,161,.3) 100%);border:1px solid rgba(100,181,246,.18);border-radius:14px;padding:1.8rem 1.5rem;transition:border-color .3s}
-.pkg-card:hover{border-color:rgba(100,181,246,.5)}
-.pkg-name{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#fff;font-weight:700;margin-bottom:1rem}
-.pkg-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.pkg-list li{font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.65);display:flex;gap:.5rem}
-.pkg-list li::before{content:'•';color:#42a5f5;flex-shrink:0}
-#contact{position:relative;background:linear-gradient(180deg,#90caf9 0%,#42a5f5 20%,#1565c0 50%,#0d2a5e 80%,#000 100%);padding:80px 4vw 0;overflow:hidden}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;min-height:55vh;padding-bottom:60px}
-.hash-card{width:260px;height:260px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.22);border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.hash{position:relative;width:130px;height:130px}
-.hh,.hv{position:absolute;background:linear-gradient(135deg,#80cbc4,#42a5f5);border-radius:9px}
-.hh{width:100%;height:24px}
-.hh:nth-child(1){top:28%}
-.hh:nth-child(2){top:54%}
-.hv{width:24px;height:100%}
-.hv:nth-child(3){left:26%}
-.hv:nth-child(4){left:54%}
-.contact-title{font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:#fff;margin-bottom:2rem}
-.c-item{font-family:var(--mono);font-size:.78rem;color:rgba(255,255,255,.75);margin-bottom:.7rem}
-.c-item a{color:rgba(255,255,255,.75);text-decoration:none}
-.c-item a:hover{color:#fff;text-decoration:underline}
-footer{background:#000;padding:2rem 4vw;text-align:center}
-.f-copy{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.35);margin-bottom:.3rem}
-.f-pow{font-family:var(--mono);font-size:.65rem;color:rgba(255,255,255,.2)}
-.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.fade-up.visible{opacity:1;transform:translateY(0)}
-@media(max-width:768px){
-  .nav-links,.nav-cta{display:none}
-  .hero-inner,.about-top,.offer-section,.contact-inner{grid-template-columns:1fr}
-  .svc-top{grid-template-columns:1fr 1fr}
-  .svc-bot,.pkg-grid{grid-template-columns:1fr;max-width:100%}
-  .hero-right{height:200px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VGate - Your Unlimited Freedom</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --sub-text-color: #e0ffff;
+            --primary-gradient: linear-gradient(135deg, #007bff 0%, #00d2ff 100%);
+            --card-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Container & Gradients (Matching reference images) */
+        .section {
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .bg-glow-top {
+            position: absolute;
+            top: -100px;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,123,255,0.3) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .bg-glow-bottom {
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,210,255,0.3) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--card-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Button Styling */
+        .btn-blue {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn-blue:hover {
+            transform: scale(1.05);
+        }
+
+        /* SECTION 1: HERO */
+        #hero-section {
+            background: radial-gradient(circle at top right, #007bff20 0%, #000 70%);
+        }
+        .hero-title { font-size: 3rem; font-weight: bold; margin-bottom: 10px; }
+        .hero-subtitle { font-size: 1rem; color: var(--sub-text-color); margin-bottom: 20px; }
+
+        /* SECTION 2: PROTOCOLS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+        .proto-card-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; text-transform: uppercase;}
+        .proto-card-desc { font-size: 0.9rem; color: var(--sub-text-color); line-height: 1.5;}
+
+        /* SECTION 3: SERVICES */
+        .services-list button { width: 100%; text-align: left; margin-bottom: 10px;}
+
+        /* SECTION 4: PACKAGES */
+        .price-card {
+            background: radial-gradient(circle at center, rgba(0,123,255,0.1) 0%, transparent 80%);
+        }
+        .package-title { font-size: 1rem; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px; margin-bottom: 15px;}
+        .package-list { list-style: disc; padding-left: 20px; color: var(--sub-text-color); font-size: 0.9rem;}
+        .package-list li { margin-bottom: 10px;}
+        .package-price { font-size: 1.2rem; font-weight: bold; margin-top: 15px; text-align: center; color: white;}
+
+        /* SECTION 5: CONTACTS */
+        .contact-link { color: var(--sub-text-color); text-decoration: none; display: block; margin-bottom: 15px; font-size: 0.9rem;}
+        .contact-link:hover { color: white; text-decoration: underline; }
+        .footer-text { text-align: center; color: var(--sub-text-color); font-size: 0.8rem; margin-top: 30px; border-top: 1px solid var(--border-glass); padding-top: 10px;}
+
+    </style>
 </head>
 <body>
 
-<nav>
-  <a href="#home" class="nav-logo">
-    <img src="assets/logo.png" alt="VGate" onerror="this.style.display='none'"/>
-    <span>VGate</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#bypass">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Get Access</a>
-</nav>
+    <section id="hero-section" class="section">
+        <div class="bg-glow-top"></div>
+        <div class="card">
+            <h1 class="hero-title">Let's get<br>access</h1>
+            <p class="hero-subtitle">GATEWAY TO YOUR UNLIMITED FREEDOM</p>
+            </div>
+    </section>
 
-<section id="home">
-  <div class="hero-bg"></div>
-  <div class="blob blob-l"></div>
-  <div class="blob blob-r"></div>
-  <div class="hero-inner">
-    <div class="hero-card fade-up">
-      <div class="hero-label">VGate VPN + Proxy</div>
-      <h1 class="hero-title">Let's get<br/>access</h1>
-      <p class="hero-sub">Gateway to your unlimited<br/>freedom</p>
-    </div>
-    <div class="hero-right fade-up">💻</div>
-  </div>
-</section>
-
-<section id="bypass">
-  <h2 class="bypass-title fade-up">Bypass restricted websites &amp; Applications.<br/><strong>We're here to help.</strong></h2>
-  <div class="svc-top">
-    <div class="svc-card fade-up">
-      <div class="svc-name">VLESS</div>
-      <p class="svc-desc">Next-generation stateless protocol with minimal overhead. No authentication handshake, pure raw speed. Ideal for high-throughput streaming and low-latency connections.</p>
-    </div>
-    <div class="svc-card fade-up">
-      <div class="svc-name">SHADOWSOCKS</div>
-      <p class="svc-desc">Lightweight SOCKS5-based proxy designed to resist traffic analysis. AEAD ciphers ensure end-to-end confidentiality with near-zero performance penalty.</p>
-    </div>
-    <div class="svc-card fade-up">
-      <div class="svc-name">TROJAN</div>
-      <p class="svc-desc">Disguises traffic as legitimate HTTPS to evade deep packet inspection. Mimics real TLS traffic patterns — invisible to censorship firewalls.</p>
-    </div>
-  </div>
-  <div class="svc-bot">
-    <div class="svc-card fade-up" style="text-align:center">
-      <div class="svc-name">HTTP PROXY</div>
-      <p class="svc-desc">High-performance HTTP/HTTPS forward proxy with authentication support. Perfect for browser automation, API access, and corporate network integration.</p>
-    </div>
-    <div class="svc-card fade-up" style="text-align:center">
-      <div class="svc-name">SOCKS5 PROXY</div>
-      <p class="svc-desc">Protocol-agnostic SOCKS5 proxy routing TCP and UDP traffic. Works with any application — torrents, games, SSH, VoIP. Full username/password authentication.</p>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="starburst"></div>
-  <div class="about-top">
-    <div class="fade-up">
-      <div class="fb-box">
-        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" rx="10" fill="#1877F2"/>
-          <path d="M33 24H27V38H21V24H17V18H21V15C21 11.686 23.686 9 27 9H33V15H29C28.448 15 28 15.448 28 16V18H33L33 24Z" fill="white"/>
-        </svg>
-      </div>
-      <h2 class="about-title">Get access<br/>restricted<br/>apps</h2>
-      <p class="about-sub">We'll help to get access to blocked websites and social platforms.</p>
-    </div>
-    <div class="fade-up"><div class="deco-box"></div></div>
-  </div>
-
-  <div class="offer-section">
-    <div class="fade-up">
-      <h2 class="offer-title">What we offer</h2>
-      <div class="offer-btns">
-        <a href="#bypass" class="offer-btn">VPN</a>
-        <a href="#bypass" class="offer-btn">PROXY</a>
-        <a href="#contact" class="offer-btn">TELEGRAM OLD ACCOUNT</a>
-      </div>
-    </div>
-    <div class="tablet-wrap fade-up">
-      <div class="tablet-circle">📱</div>
-      <div class="blue-blob"></div>
-    </div>
-  </div>
-
-  <div class="fade-up">
-    <h2 class="pkg-title">Our packages</h2>
-    <p class="pkg-sub">Choose from our affordable and customizable packages.</p>
-    <div class="pkg-grid">
-      <div class="pkg-card">
-        <div class="pkg-name">VPN</div>
-        <ul class="pkg-list">
-          <li>1 device unlimited data traffic</li>
-          <li>3 devices 500GB data</li>
-          <li>4000Ks only</li>
-        </ul>
-      </div>
-      <div class="pkg-card">
-        <div class="pkg-name">PROXY</div>
-        <ul class="pkg-list">
-          <li>Highest speed internet</li>
-          <li>Application level proxy &amp; Residential proxy</li>
-          <li>20,000Ks</li>
-        </ul>
-      </div>
-      <div class="pkg-card">
-        <div class="pkg-name">TELEGRAM ACCOUNT</div>
-        <ul class="pkg-list">
-          <li>1 account 5000ks</li>
-          <li>1 old account 15,000ks</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="contact-inner">
-    <div class="fade-up" style="display:flex;justify-content:center">
-      <div class="hash-card">
-        <div class="hash">
-          <div class="hh"></div>
-          <div class="hh"></div>
-          <div class="hv"></div>
-          <div class="hv"></div>
+    <section id="protocols-section" class="section">
+        <h2 style="text-align:center; margin-bottom: 20px;">Bypass restricted websites & Applications.</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="proto-card-title">VLESS</h3>
+                <p class="proto-card-desc">Next-generation stateless protocol with minimal overhead. No authentication handshake, pure raw speed. Ideal for high-throughput streaming and low-latency connections.</p>
+            </div>
+            <div class="card">
+                <h3 class="proto-card-title">SHADOWSOCKS</h3>
+                <p class="proto-card-desc">Lightweight SOCKS5-based proxy designed to resist traffic analysis. AEAD ciphers ensure end-to-end confidentiality with near-zero performance penalty.</p>
+            </div>
+            <div class="card">
+                <h3 class="proto-card-title">TROJAN</h3>
+                <p class="proto-card-desc">Disguises traffic as legitimate HTTPS to evade deep packet inspection. Mimics real TLS traffic patterns - invisible to censorship firewalls.</p>
+            </div>
         </div>
-      </div>
-    </div>
-    <div class="fade-up">
-      <h2 class="contact-title">Contacts</h2>
-      <p class="c-item">Telegram channel <a href="https://t.me/vgatevpn" target="_blank">https://t.me/vgatevpn</a></p>
-      <p class="c-item"><a href="mailto:mgkaung.ygn.mdy@gmail.com">mgkaung.ygn.mdy@gmail.com</a></p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<footer>
-  <p class="f-copy">@2026 VGate. All rights reserved</p>
-  <p class="f-pow">Powered by Nga Kaung</p>
-</footer>
+    <section id="services-section" class="section">
+        <div class="card price-card">
+            <h2 class="hero-title" style="font-size: 2rem;">Get access restricted apps</h2>
+            <p class="hero-subtitle" style="margin-bottom: 30px;">We'll help you get access to blocked websites and social platforms.</p>
+            
+            <div class="services-list">
+                <a href="#" class="btn-blue btn-blue" style="width: 100%; text-align: left;">VPN</a>
+                <a href="#" class="btn-blue btn-blue" style="width: 100%; text-align: left;">PROXY</a>
+                <a href="#" class="btn-blue btn-blue" style="width: 100%; text-align: left;">TELEGRAM OLD ACCOUNT</a>
+            </div>
+        </div>
+    </section>
 
-<script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
-document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
-  });
-});
-</script>
+    <section id="packages-section" class="section">
+        <div class="bg-glow-bottom"></div>
+        <h2 style="text-align:center; margin-bottom: 20px;">Our packages</h2>
+        <p style="text-align:center; color: var(--sub-text-color); margin-bottom: 30px; font-size: 0.9rem;">Choose from our affordable and customizable packages.</p>
+        
+        <div class="grid-3">
+            <div class="card price-card">
+                <h3 class="package-title">VPN</h3>
+                <ul class="package-list">
+                    <li>1 device unlimited data traffic</li>
+                    <li>3 devices 500GB data</li>
+                </ul>
+                <p class="package-price">4000Ks only</p>
+            </div>
+            <div class="card price-card">
+                <h3 class="package-title">PROXY</h3>
+                <ul class="package-list">
+                    <li>Highest speed internet</li>
+                    <li>Application level proxy &</li>
+                    <li>Residential proxy</li>
+                </ul>
+                <p class="package-price">20,000Ks</p>
+            </div>
+            <div class="card price-card">
+                <h3 class="package-title">TELEGRAM ACCOUNT</h3>
+                <ul class="package-list">
+                    <li>1 account 5000ks</li>
+                    <li>1 old account 15,000ks</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts-section" class="section" style="background: radial-gradient(circle at bottom left, #00d2ff20 0%, #000 70%);">
+        <div class="card">
+            <h1 class="hero-title">Contacts</h1>
+            <a href="https://t.me/vgatevpn" class="contact-link" target="_blank">Telegram channel https://t.me/vgatevpn</a>
+            <a href="mailto:mgkaung.ygn.mdy@gmail.com" class="contact-link">mgkaung.ygn.mdy@gmail.com</a>
+        </div>
+        
+        <p class="footer-text">©2026 VGate. All rights reserved<br>Powered by Nga Kaung</p>
+    </section>
+
 </body>
 </html>
