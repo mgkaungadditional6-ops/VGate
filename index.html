@@ -1,253 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>VGate — VPN + Proxy Services</title>
-  <meta name="description" content="VGate — fast, private, unrestricted. VPN and proxy tunneling on AWS EC2, Singapore & Korea."/>
-  <link rel="icon" type="image/png" href="assets/logo.png"/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css"/>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VGate — VPN + Proxy</title>
+<link rel="icon" href="assets/logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#000;--blue2:#1565c0;--blue3:#1e88e5;--blue4:#42a5f5;--white:#fff;--mono:'Space Mono',monospace;--sans:'Inter',sans-serif}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:var(--sans);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:64px;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{height:34px}
+.nav-logo span{font-size:1.1rem;font-weight:700;color:#fff}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-family:var(--mono);font-size:.7rem;padding:.5rem 1.2rem;border-radius:6px;background:linear-gradient(135deg,#1565c0,#1e88e5);color:#fff;text-decoration:none;font-weight:700}
+#home{position:relative;min-height:100vh;background:#000;display:flex;align-items:center;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 65% 50%,rgba(21,101,192,.4) 0%,transparent 70%);pointer-events:none}
+.blob{position:absolute;border-radius:40% 60% 55% 45%/50% 40% 60% 50%;opacity:.9}
+.blob-l{width:120px;height:180px;left:-15px;top:45%;transform:translateY(-50%);background:linear-gradient(135deg,#5c6bc0,#42a5f5)}
+.blob-r{width:90px;height:160px;right:-10px;top:15%;background:linear-gradient(135deg,#7986cb,#64b5f6);border-radius:50% 30% 60% 40%}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;width:100%;padding:3rem 4vw}
+.hero-card{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:2.5rem 2rem}
+.hero-label{font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.5rem}
+.hero-title{font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:.95;color:#fff;margin-bottom:1.2rem}
+.hero-sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);line-height:1.6}
+.hero-right{height:380px;background:linear-gradient(135deg,#0d1b4b 0%,#0d47a1 50%,#1565c0 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:6rem}
+#bypass{background:#000;padding:80px 4vw;text-align:center}
+.bypass-title{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:400;color:#fff;line-height:1.4;margin-bottom:3rem}
+.bypass-title strong{font-weight:900}
+.svc-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.svc-bot{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:66%;margin:0 auto}
+.svc-card{background:linear-gradient(160deg,rgba(21,101,192,.55) 0%,rgba(13,71,161,.35) 60%,rgba(100,181,246,.12) 100%);backdrop-filter:blur(10px);border:1px solid rgba(100,181,246,.18);border-radius:16px;padding:1.8rem 1.5rem;text-align:left;transition:border-color .3s,transform .3s}
+.svc-card:hover{border-color:rgba(100,181,246,.5);transform:translateY(-3px)}
+.svc-name{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:.9rem}
+.svc-desc{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.55);line-height:1.65}
+#about{position:relative;overflow:hidden;background:linear-gradient(180deg,#000 0%,#0d2a5e 35%,#1565c0 65%,#90caf9 100%);padding:80px 4vw}
+.starburst{position:absolute;right:7%;top:6%;width:70px;height:70px;background:#e64a19;clip-path:polygon(50% 0%,55% 35%,85% 15%,65% 45%,100% 50%,65% 55%,85% 85%,55% 65%,50% 100%,45% 65%,15% 85%,35% 55%,0% 50%,35% 45%,15% 15%,45% 35%)}
+.about-top{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;margin-bottom:70px}
+.fb-box{width:110px;height:110px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.fb-box svg{width:74px;height:74px}
+.about-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:#fff;line-height:1;margin-bottom:1rem}
+.about-sub{font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.65);line-height:1.6;max-width:320px}
+.deco-box{width:180px;height:180px;background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.2);border-radius:16px;margin-left:auto}
+.offer-section{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:70px}
+.offer-title{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:1.8rem}
+.offer-btns{display:flex;flex-direction:column;gap:.8rem;max-width:280px}
+.offer-btn{display:block;text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-decoration:none;padding:.85rem 1.5rem;border-radius:8px;background:linear-gradient(90deg,rgba(21,101,192,.85),rgba(100,181,246,.25));border:1px solid rgba(100,181,246,.25);transition:border-color .2s}
+.offer-btn:hover{border-color:rgba(100,181,246,.7)}
+.tablet-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.tablet-circle{width:240px;height:240px;background:linear-gradient(135deg,#37474f,#546e7a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4.5rem;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.blue-blob{position:absolute;right:-15px;bottom:-15px;width:100px;height:140px;background:linear-gradient(135deg,#7986cb,#42a5f5);border-radius:60% 40% 50% 50%/50% 60% 40% 50%;opacity:.8}
+.pkg-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;color:#fff;margin-bottom:.4rem}
+.pkg-sub{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.55);margin-bottom:2rem}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pkg-card{background:linear-gradient(160deg,rgba(21,101,192,.45) 0%,rgba(13,71,161,.3) 100%);border:1px solid rgba(100,181,246,.18);border-radius:14px;padding:1.8rem 1.5rem;transition:border-color .3s}
+.pkg-card:hover{border-color:rgba(100,181,246,.5)}
+.pkg-name{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#fff;font-weight:700;margin-bottom:1rem}
+.pkg-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.pkg-list li{font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.65);display:flex;gap:.5rem}
+.pkg-list li::before{content:'•';color:#42a5f5;flex-shrink:0}
+#contact{position:relative;background:linear-gradient(180deg,#90caf9 0%,#42a5f5 20%,#1565c0 50%,#0d2a5e 80%,#000 100%);padding:80px 4vw 0;overflow:hidden}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;min-height:55vh;padding-bottom:60px}
+.hash-card{width:260px;height:260px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.22);border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hash{position:relative;width:130px;height:130px}
+.hh,.hv{position:absolute;background:linear-gradient(135deg,#80cbc4,#42a5f5);border-radius:9px}
+.hh{width:100%;height:24px}
+.hh:nth-child(1){top:28%}
+.hh:nth-child(2){top:54%}
+.hv{width:24px;height:100%}
+.hv:nth-child(3){left:26%}
+.hv:nth-child(4){left:54%}
+.contact-title{font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:#fff;margin-bottom:2rem}
+.c-item{font-family:var(--mono);font-size:.78rem;color:rgba(255,255,255,.75);margin-bottom:.7rem}
+.c-item a{color:rgba(255,255,255,.75);text-decoration:none}
+.c-item a:hover{color:#fff;text-decoration:underline}
+footer{background:#000;padding:2rem 4vw;text-align:center}
+.f-copy{font-family:var(--mono);font-size:.7rem;color:rgba(255,255,255,.35);margin-bottom:.3rem}
+.f-pow{font-family:var(--mono);font-size:.65rem;color:rgba(255,255,255,.2)}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hero-inner,.about-top,.offer-section,.contact-inner{grid-template-columns:1fr}
+  .svc-top{grid-template-columns:1fr 1fr}
+  .svc-bot,.pkg-grid{grid-template-columns:1fr;max-width:100%}
+  .hero-right{height:200px}
+}
+</style>
 </head>
 <body>
-<div class="cursor" id="cursor">
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
-</div>
+
 <nav>
   <a href="#home" class="nav-logo">
-    <img src="assets/logo.png" alt="VGate Logo"/>
+    <img src="assets/logo.png" alt="VGate" onerror="this.style.display='none'"/>
     <span>VGate</span>
   </a>
   <ul class="nav-links">
     <li><a href="#home">Home</a></li>
+    <li><a href="#bypass">Services</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#pricing">Pricing</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Get Access</a>
 </nav>
+
 <section id="home">
-  <div class="hero-glow"></div>
-  <div class="hero-badge">✦ VPN · Proxy · Telegram Account</div>
-  <p class="typewriter">// initializing secure tunnel...</p>
-  <h1 class="hero-title">Gateway to Your<br/><span>Unlimited Freedom</span></h1>
-  <p class="hero-sub">Bypass restricted websites and applications with military-grade tunneling protocols. Fast, private, and deployed on AWS EC2 across Asia-Pacific.</p>
-  <div class="hero-actions">
-    <a href="#services" class="btn-primary">Explore Services</a>
-    <a href="#contact" class="btn-ghost">Contact Us</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat"><div class="stat-val">99.9%</div><div class="stat-label">Uptime</div></div>
-    <div class="stat"><div class="stat-val">10Gbps</div><div class="stat-label">Port Speed</div></div>
-    <div class="stat"><div class="stat-val">2</div><div class="stat-label">APAC Nodes</div></div>
-    <div class="stat"><div class="stat-val">0-Log</div><div class="stat-label">Privacy</div></div>
+  <div class="hero-bg"></div>
+  <div class="blob blob-l"></div>
+  <div class="blob blob-r"></div>
+  <div class="hero-inner">
+    <div class="hero-card fade-up">
+      <div class="hero-label">VGate VPN + Proxy</div>
+      <h1 class="hero-title">Let's get<br/>access</h1>
+      <p class="hero-sub">Gateway to your unlimited<br/>freedom</p>
+    </div>
+    <div class="hero-right fade-up">💻</div>
   </div>
 </section>
+
+<section id="bypass">
+  <h2 class="bypass-title fade-up">Bypass restricted websites &amp; Applications.<br/><strong>We're here to help.</strong></h2>
+  <div class="svc-top">
+    <div class="svc-card fade-up">
+      <div class="svc-name">VLESS</div>
+      <p class="svc-desc">Next-generation stateless protocol with minimal overhead. No authentication handshake, pure raw speed. Ideal for high-throughput streaming and low-latency connections.</p>
+    </div>
+    <div class="svc-card fade-up">
+      <div class="svc-name">SHADOWSOCKS</div>
+      <p class="svc-desc">Lightweight SOCKS5-based proxy designed to resist traffic analysis. AEAD ciphers ensure end-to-end confidentiality with near-zero performance penalty.</p>
+    </div>
+    <div class="svc-card fade-up">
+      <div class="svc-name">TROJAN</div>
+      <p class="svc-desc">Disguises traffic as legitimate HTTPS to evade deep packet inspection. Mimics real TLS traffic patterns — invisible to censorship firewalls.</p>
+    </div>
+  </div>
+  <div class="svc-bot">
+    <div class="svc-card fade-up" style="text-align:center">
+      <div class="svc-name">HTTP PROXY</div>
+      <p class="svc-desc">High-performance HTTP/HTTPS forward proxy with authentication support. Perfect for browser automation, API access, and corporate network integration.</p>
+    </div>
+    <div class="svc-card fade-up" style="text-align:center">
+      <div class="svc-name">SOCKS5 PROXY</div>
+      <p class="svc-desc">Protocol-agnostic SOCKS5 proxy routing TCP and UDP traffic. Works with any application — torrents, games, SSH, VoIP. Full username/password authentication.</p>
+    </div>
+  </div>
+</section>
+
 <section id="about">
-  <span class="section-tag">/ what we offer</span>
-  <h2 class="section-title">Get Access to<br/>Restricted Apps</h2>
-  <p class="section-sub">We'll help you access blocked websites and social platforms — fast, private, and reliable.</p>
-  <div class="offer-grid" style="margin-top:3rem;max-width:600px;">
-    <a href="#services" class="offer-btn fade-up">VPN</a>
-    <a href="#services" class="offer-btn fade-up">Proxy</a>
-    <a href="#services" class="offer-btn fade-up">Telegram Old Account</a>
+  <div class="starburst"></div>
+  <div class="about-top">
+    <div class="fade-up">
+      <div class="fb-box">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="10" fill="#1877F2"/>
+          <path d="M33 24H27V38H21V24H17V18H21V15C21 11.686 23.686 9 27 9H33V15H29C28.448 15 28 15.448 28 16V18H33L33 24Z" fill="white"/>
+        </svg>
+      </div>
+      <h2 class="about-title">Get access<br/>restricted<br/>apps</h2>
+      <p class="about-sub">We'll help to get access to blocked websites and social platforms.</p>
+    </div>
+    <div class="fade-up"><div class="deco-box"></div></div>
   </div>
-</section>
-<section id="services">
-  <div class="services-header">
-    <div>
-      <span class="section-tag">/ protocols</span>
-      <h2 class="section-title">Tunneling &<br/>Proxy Services</h2>
-    </div>
-    <p class="section-sub">Enterprise-grade protocols built for speed, privacy, and reliability in restrictive networks.</p>
-  </div>
-  <div class="services-grid">
-    <div class="service-card fade-up">
-      <div class="card-icon">⚡</div>
-      <div class="card-category">VPN Protocol</div>
-      <div class="card-title">VLESS</div>
-      <p class="card-desc">Next-generation stateless protocol with minimal overhead. No authentication handshake, pure raw speed. Ideal for high-throughput streaming and low-latency connections.</p>
-      <div class="card-tags"><span class="tag">TLS 1.3</span><span class="tag">WebSocket</span><span class="tag">gRPC</span><span class="tag">XTLS</span></div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="card-icon">🌑</div>
-      <div class="card-category">VPN Protocol</div>
-      <div class="card-title">Shadowsocks</div>
-      <p class="card-desc">Lightweight SOCKS5-based proxy designed to resist traffic analysis. AEAD ciphers ensure end-to-end confidentiality with near-zero performance penalty.</p>
-      <div class="card-tags"><span class="tag">AES-256-GCM</span><span class="tag">ChaCha20</span><span class="tag">AEAD</span></div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="card-icon">🔐</div>
-      <div class="card-category">VPN Protocol</div>
-      <div class="card-title">Trojan</div>
-      <p class="card-desc">Disguises traffic as legitimate HTTPS to evade deep packet inspection. Mimics real TLS traffic patterns — invisible to censorship firewalls.</p>
-      <div class="card-tags"><span class="tag">HTTPS Masquerade</span><span class="tag">DPI Bypass</span><span class="tag">Trojan-Go</span></div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="card-icon">🔷</div>
-      <div class="card-category">VPN Protocol</div>
-      <div class="card-title">VMess</div>
-      <p class="card-desc">V2Ray's flagship protocol with time-based authentication and full request/response encryption. Battle-tested in high-censorship environments worldwide.</p>
-      <div class="card-tags"><span class="tag">V2Ray</span><span class="tag">Mux</span><span class="tag">AlterId</span></div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="card-icon">🌐</div>
-      <div class="card-category">Proxy</div>
-      <div class="card-title">HTTP Proxy</div>
-      <p class="card-desc">High-performance HTTP/HTTPS forward proxy with authentication support. Perfect for browser automation, API access, and corporate network integration.</p>
-      <div class="card-tags"><span class="tag">HTTP/1.1</span><span class="tag">HTTPS Tunnel</span><span class="tag">Auth</span></div>
-    </div>
-    <div class="service-card fade-up">
-      <div class="card-icon">🔌</div>
-      <div class="card-category">Proxy</div>
-      <div class="card-title">SOCKS5 Proxy</div>
-      <p class="card-desc">Protocol-agnostic SOCKS5 proxy routing TCP and UDP traffic. Works with any application — torrents, games, SSH, VoIP. Full username/password authentication.</p>
-      <div class="card-tags"><span class="tag">TCP + UDP</span><span class="tag">IPv6</span><span class="tag">No-Auth Option</span></div>
-    </div>
-  </div>
-</section>
-<section id="pricing">
-  <span class="section-tag">/ our packages</span>
-  <h2 class="section-title">Choose Your Plan</h2>
-  <p class="section-sub">Affordable and customizable packages for every need.</p>
-  <div class="pricing-grid">
-    <div class="pricing-card fade-up">
-      <div class="plan-name">VPN</div>
-      <div class="plan-price">4,000 Ks</div>
-      <ul class="plan-features">
-        <li>1 device — unlimited data traffic</li>
-        <li>3 devices — 500 GB data</li>
-        <li>Singapore & Korea nodes</li>
-        <li>All VPN protocols included</li>
-      </ul>
-    </div>
-    <div class="pricing-card featured fade-up">
-      <div class="featured-badge">Popular</div>
-      <div class="plan-name">Proxy</div>
-      <div class="plan-price">20,000 Ks</div>
-      <ul class="plan-features">
-        <li>Highest speed internet</li>
-        <li>Application level proxy</li>
-        <li>Residential proxy</li>
-        <li>HTTP &amp; SOCKS5 support</li>
-      </ul>
-    </div>
-    <div class="pricing-card fade-up">
-      <div class="plan-name">Telegram Account</div>
-      <div class="plan-price">5,000 Ks</div>
-      <ul class="plan-features">
-        <li>1 new account — 5,000 Ks</li>
-        <li>1 old account — 15,000 Ks</li>
-        <li>Verified &amp; ready to use</li>
-        <li>Instant delivery</li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section id="locations">
-  <span class="section-tag">/ infrastructure</span>
-  <h2 class="section-title">AWS EC2 Nodes</h2>
-  <p class="section-sub">Deployed on Amazon EC2 — enterprise-grade uptime and low latency across Asia-Pacific.</p>
-  <div class="locations-wrap">
-    <div class="location-card fade-up" data-flag="🇸🇬">
-      <div class="location-name">Singapore</div>
-      <div class="location-region">ap-southeast-1 · SEA Hub</div>
-      <div class="location-specs">
-        <div class="spec-row"><span class="spec-key">Status</span><span class="spec-val"><span class="status-dot"></span>Online</span></div>
-        <div class="spec-row"><span class="spec-key">Provider</span><span class="spec-val">Amazon EC2</span></div>
-        <div class="spec-row"><span class="spec-key">Bandwidth</span><span class="spec-val">10 Gbps</span></div>
-        <div class="spec-row"><span class="spec-key">Avg Latency</span><span class="spec-val">~8 ms (SEA)</span></div>
+
+  <div class="offer-section">
+    <div class="fade-up">
+      <h2 class="offer-title">What we offer</h2>
+      <div class="offer-btns">
+        <a href="#bypass" class="offer-btn">VPN</a>
+        <a href="#bypass" class="offer-btn">PROXY</a>
+        <a href="#contact" class="offer-btn">TELEGRAM OLD ACCOUNT</a>
       </div>
     </div>
-    <div class="location-card fade-up" data-flag="🇰🇷">
-      <div class="location-name">Korea</div>
-      <div class="location-region">ap-northeast-2 · NEA Hub</div>
-      <div class="location-specs">
-        <div class="spec-row"><span class="spec-key">Status</span><span class="spec-val"><span class="status-dot"></span>Online</span></div>
-        <div class="spec-row"><span class="spec-key">Provider</span><span class="spec-val">Amazon EC2</span></div>
-        <div class="spec-row"><span class="spec-key">Bandwidth</span><span class="spec-val">10 Gbps</span></div>
-        <div class="spec-row"><span class="spec-key">Avg Latency</span><span class="spec-val">~12 ms (NEA)</span></div>
+    <div class="tablet-wrap fade-up">
+      <div class="tablet-circle">📱</div>
+      <div class="blue-blob"></div>
+    </div>
+  </div>
+
+  <div class="fade-up">
+    <h2 class="pkg-title">Our packages</h2>
+    <p class="pkg-sub">Choose from our affordable and customizable packages.</p>
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-name">VPN</div>
+        <ul class="pkg-list">
+          <li>1 device unlimited data traffic</li>
+          <li>3 devices 500GB data</li>
+          <li>4000Ks only</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">PROXY</div>
+        <ul class="pkg-list">
+          <li>Highest speed internet</li>
+          <li>Application level proxy &amp; Residential proxy</li>
+          <li>20,000Ks</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">TELEGRAM ACCOUNT</div>
+        <ul class="pkg-list">
+          <li>1 account 5000ks</li>
+          <li>1 old account 15,000ks</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
+
 <section id="contact">
-  <span class="section-tag">/ get in touch</span>
-  <h2 class="section-title">Contact Us</h2>
-  <p class="section-sub">Reach out on Telegram or email. We usually respond within 1 hour.</p>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <div class="contact-item fade-up">
-        <div class="contact-icon">✈️</div>
-        <div>
-          <div class="contact-label">Telegram Channel</div>
-          <div class="contact-val"><a href="https://t.me/vgatevpn" target="_blank" rel="noopener">https://t.me/vgatevpn</a></div>
-        </div>
-      </div>
-      <div class="contact-item fade-up">
-        <div class="contact-icon">📧</div>
-        <div>
-          <div class="contact-label">Email</div>
-          <div class="contact-val"><a href="mailto:mgkaung.ygn.mdy@gmail.com">mgkaung.ygn.mdy@gmail.com</a></div>
-        </div>
-      </div>
-      <div class="contact-item fade-up">
-        <div class="contact-icon">⚡</div>
-        <div>
-          <div class="contact-label">Response Time</div>
-          <div class="contact-val">Usually within 1 hour</div>
+  <div class="contact-inner">
+    <div class="fade-up" style="display:flex;justify-content:center">
+      <div class="hash-card">
+        <div class="hash">
+          <div class="hh"></div>
+          <div class="hh"></div>
+          <div class="hv"></div>
+          <div class="hv"></div>
         </div>
       </div>
     </div>
-    <form class="contact-form" id="contactForm">
-      <div class="form-group">
-        <label class="form-label">Your Name</label>
-        <input class="form-input" type="text" placeholder="John Doe" required/>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email or Telegram</label>
-        <input class="form-input" type="text" placeholder="@username or email@example.com" required/>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Interested In</label>
-        <select class="form-select">
-          <option>VPN — VLESS</option>
-          <option>VPN — Shadowsocks</option>
-          <option>VPN — Trojan</option>
-          <option>VPN — VMess</option>
-          <option>HTTP Proxy</option>
-          <option>SOCKS5 Proxy</option>
-          <option>Telegram Old Account</option>
-          <option>Custom Package</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Message</label>
-        <textarea class="form-textarea" placeholder="Tell us your use case or any questions..."></textarea>
-      </div>
-      <button type="submit" class="btn-primary" style="font-size:.95rem;padding:.85rem 2rem;">Send Message →</button>
-    </form>
+    <div class="fade-up">
+      <h2 class="contact-title">Contacts</h2>
+      <p class="c-item">Telegram channel <a href="https://t.me/vgatevpn" target="_blank">https://t.me/vgatevpn</a></p>
+      <p class="c-item"><a href="mailto:mgkaung.ygn.mdy@gmail.com">mgkaung.ygn.mdy@gmail.com</a></p>
+    </div>
   </div>
 </section>
+
 <footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="assets/logo.png" alt="VGate Logo"/>
-      <span>VGate</span>
-    </div>
-    <div class="footer-meta">
-      <div class="footer-copy">@2026 VGate. All rights reserved.</div>
-      <div class="footer-powered">Powered by Nga Kaung · Fast · Private · Unrestricted</div>
-    </div>
-    <div class="footer-links">
-      <a href="https://t.me/vgatevpn" target="_blank" rel="noopener">Telegram</a>
-      <a href="mailto:mgkaung.ygn.mdy@gmail.com">Email</a>
-      <a href="#home">Top ↑</a>
-    </div>
-  </div>
+  <p class="f-copy">@2026 VGate. All rights reserved</p>
+  <p class="f-pow">Powered by Nga Kaung</p>
 </footer>
-<script src="js/main.js"></script>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
 </body>
 </html>
